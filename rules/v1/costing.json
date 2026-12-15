@@ -1,0 +1,530 @@
+{
+  "version": "v1",
+  "effective_from": "2026-12-01",
+  "description": "Costing data. All values are estimates for the prototype.",
+  "currency": "GBP",
+  "vat_bps": 2000,
+  "worker_oncost_bps": 3000,
+  "quote_validity_days": 30,
+  "setup_worker_role": "technician",
+  "workers": [
+    {
+      "id": "operative",
+      "name": "Production operative",
+      "pence_per_hour": 1450
+    },
+    {
+      "id": "technician",
+      "name": "Technician",
+      "pence_per_hour": 1900
+    }
+  ],
+  "machines": [
+    {
+      "id": "cutter",
+      "name": "Knife cutter",
+      "pence_per_hour": 4800,
+      "setup_minutes": 20
+    },
+    {
+      "id": "overlocker",
+      "name": "Overlocker",
+      "pence_per_hour": 1800,
+      "setup_minutes": 10
+    },
+    {
+      "id": "zigzag_machine",
+      "name": "Zigzag machine",
+      "pence_per_hour": 1600,
+      "setup_minutes": 10
+    },
+    {
+      "id": "hot_knife",
+      "name": "Hot knife station",
+      "pence_per_hour": 1400,
+      "setup_minutes": 8
+    },
+    {
+      "id": "die_press",
+      "name": "Die press",
+      "pence_per_hour": 5500,
+      "setup_minutes": 25
+    },
+    {
+      "id": "printer",
+      "name": "Card printer",
+      "pence_per_hour": 1200,
+      "setup_minutes": 5
+    },
+    {
+      "id": "punch",
+      "name": "Hole punch",
+      "pence_per_hour": 1000,
+      "setup_minutes": 5
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "low",
+      "label": "Low",
+      "complexity_bps": 200,
+      "score": 25
+    },
+    {
+      "id": "medium",
+      "label": "Medium",
+      "complexity_bps": 600,
+      "score": 60
+    },
+    {
+      "id": "high",
+      "label": "High",
+      "complexity_bps": 1400,
+      "score": 85
+    }
+  ],
+  "colourway_complexity": {
+    "free_colourways": 6,
+    "bps_per_extra": 150
+  },
+  "materials": [
+    {
+      "id": "cotton_twill",
+      "name": "Cotton twill",
+      "fabric_class": "woven",
+      "cost_pence_per_m2": 650,
+      "wastage_bps": 800,
+      "difficulty": "low",
+      "gsm": 280
+    },
+    {
+      "id": "linen_blend",
+      "name": "Linen blend",
+      "fabric_class": "woven",
+      "cost_pence_per_m2": 920,
+      "wastage_bps": 900,
+      "difficulty": "low",
+      "gsm": 320
+    },
+    {
+      "id": "wool_tweed",
+      "name": "Wool tweed",
+      "fabric_class": "woven",
+      "cost_pence_per_m2": 1850,
+      "wastage_bps": 1000,
+      "difficulty": "medium",
+      "gsm": 450
+    },
+    {
+      "id": "velvet_cotton",
+      "name": "Cotton velvet",
+      "fabric_class": "pile",
+      "cost_pence_per_m2": 1400,
+      "wastage_bps": 1200,
+      "difficulty": "medium",
+      "gsm": 380
+    },
+    {
+      "id": "chenille",
+      "name": "Chenille",
+      "fabric_class": "pile",
+      "cost_pence_per_m2": 1150,
+      "wastage_bps": 1100,
+      "difficulty": "medium",
+      "gsm": 400
+    },
+    {
+      "id": "jacquard",
+      "name": "Jacquard",
+      "fabric_class": "woven",
+      "cost_pence_per_m2": 2200,
+      "wastage_bps": 1200,
+      "difficulty": "high",
+      "gsm": 420
+    },
+    {
+      "id": "boucle",
+      "name": "Boucle",
+      "fabric_class": "textured",
+      "cost_pence_per_m2": 1950,
+      "wastage_bps": 1500,
+      "difficulty": "high",
+      "gsm": 520
+    },
+    {
+      "id": "faux_leather",
+      "name": "Faux leather",
+      "fabric_class": "coated",
+      "cost_pence_per_m2": 1280,
+      "wastage_bps": 700,
+      "difficulty": "medium",
+      "gsm": 600
+    },
+    {
+      "id": "sheer_voile",
+      "name": "Sheer voile",
+      "fabric_class": "sheer",
+      "cost_pence_per_m2": 520,
+      "wastage_bps": 1800,
+      "difficulty": "high",
+      "gsm": 90
+    }
+  ],
+  "edge_treatments": [
+    {
+      "id": "zigzag_seam",
+      "name": "Zigzag seam",
+      "equivalence_group": "stitched",
+      "worker_min_per_swatch": 0.2,
+      "machine_min_per_swatch": 0.3,
+      "machine_id": "zigzag_machine",
+      "complexity_bps": 300,
+      "changeover_minutes": 5
+    },
+    {
+      "id": "overlock_seam",
+      "name": "Edge seam (overlock)",
+      "equivalence_group": "stitched",
+      "worker_min_per_swatch": 0.12,
+      "machine_min_per_swatch": 0.18,
+      "machine_id": "overlocker",
+      "complexity_bps": 200,
+      "changeover_minutes": 6
+    },
+    {
+      "id": "pinking",
+      "name": "Pinking",
+      "equivalence_group": "cut",
+      "worker_min_per_swatch": 0.08,
+      "machine_min_per_swatch": 0.12,
+      "machine_id": "cutter",
+      "complexity_bps": 0,
+      "changeover_minutes": 10
+    },
+    {
+      "id": "hot_knife",
+      "name": "Hot knife",
+      "equivalence_group": "cut",
+      "worker_min_per_swatch": 0.15,
+      "machine_min_per_swatch": 0.2,
+      "machine_id": "hot_knife",
+      "complexity_bps": 300,
+      "changeover_minutes": 8
+    },
+    {
+      "id": "fray_check",
+      "name": "Fray check",
+      "equivalence_group": "sealed",
+      "worker_min_per_swatch": 0.35,
+      "machine_min_per_swatch": 0,
+      "machine_id": "",
+      "complexity_bps": 100,
+      "changeover_minutes": 0
+    },
+    {
+      "id": "folded_taped",
+      "name": "Folded and taped",
+      "equivalence_group": "bound",
+      "worker_min_per_swatch": 0.6,
+      "machine_min_per_swatch": 0.25,
+      "machine_id": "zigzag_machine",
+      "complexity_bps": 500,
+      "changeover_minutes": 5
+    },
+    {
+      "id": "die_cut_border",
+      "name": "Die-cut border",
+      "equivalence_group": "cut",
+      "worker_min_per_swatch": 0.05,
+      "machine_min_per_swatch": 0.1,
+      "machine_id": "die_press",
+      "complexity_bps": 400,
+      "changeover_minutes": 20
+    }
+  ],
+  "binders": [
+    {
+      "id": "ring_binder",
+      "name": "4-ring binder",
+      "equivalence_group": "loose_leaf",
+      "cost_pence": 320,
+      "weight_grams": 450
+    },
+    {
+      "id": "screw_post",
+      "name": "Screw-post binder",
+      "equivalence_group": "loose_leaf",
+      "cost_pence": 540,
+      "weight_grams": 380
+    },
+    {
+      "id": "stitched_spine",
+      "name": "Stitched spine book",
+      "equivalence_group": "sewn",
+      "cost_pence": 240,
+      "weight_grams": 300
+    }
+  ],
+  "steps": [
+    {
+      "id": "brief",
+      "name": "Brief",
+      "basis": "per_job",
+      "worker_role": "technician",
+      "worker_min": 30,
+      "machine_min": 0,
+      "machine_id": ""
+    },
+    {
+      "id": "select_contents",
+      "name": "Select contents",
+      "basis": "per_job",
+      "worker_role": "technician",
+      "worker_min": 60,
+      "machine_min": 0,
+      "machine_id": ""
+    },
+    {
+      "id": "pull_standards",
+      "name": "Pull approved standards",
+      "basis": "per_colourway",
+      "worker_role": "operative",
+      "worker_min": 8,
+      "machine_min": 0,
+      "machine_id": ""
+    },
+    {
+      "id": "cut",
+      "name": "Cut swatches",
+      "basis": "per_swatch",
+      "worker_role": "operative",
+      "worker_min": 0.1,
+      "machine_min": 0.25,
+      "machine_id": "cutter"
+    },
+    {
+      "id": "finish_edges",
+      "name": "Finish edges",
+      "basis": "per_swatch",
+      "from_edge": true,
+      "worker_role": "operative",
+      "worker_min": 0,
+      "machine_min": 0,
+      "machine_id": ""
+    },
+    {
+      "id": "condition",
+      "name": "Condition",
+      "basis": "per_swatch",
+      "worker_role": "operative",
+      "worker_min": 0.15,
+      "machine_min": 0,
+      "machine_id": ""
+    },
+    {
+      "id": "print_headers",
+      "name": "Print headers and cards",
+      "basis": "per_swatch",
+      "worker_role": "operative",
+      "worker_min": 0.05,
+      "machine_min": 0.1,
+      "machine_id": "printer"
+    },
+    {
+      "id": "mount",
+      "name": "Mount",
+      "basis": "per_swatch",
+      "worker_role": "operative",
+      "worker_min": 0.5,
+      "machine_min": 0,
+      "machine_id": ""
+    },
+    {
+      "id": "punch",
+      "name": "Punch",
+      "basis": "per_swatch",
+      "worker_role": "operative",
+      "worker_min": 0.05,
+      "machine_min": 0.12,
+      "machine_id": "punch"
+    },
+    {
+      "id": "collate",
+      "name": "Collate",
+      "basis": "per_book",
+      "worker_role": "operative",
+      "worker_min": 20,
+      "machine_min": 0,
+      "machine_id": ""
+    },
+    {
+      "id": "bind",
+      "name": "Bind",
+      "basis": "per_book",
+      "worker_role": "operative",
+      "worker_min": 15,
+      "machine_min": 0,
+      "machine_id": ""
+    },
+    {
+      "id": "index_tabs",
+      "name": "Index, tabs, dividers",
+      "basis": "per_book",
+      "worker_role": "operative",
+      "worker_min": 20,
+      "machine_min": 0,
+      "machine_id": ""
+    },
+    {
+      "id": "quality_control",
+      "name": "Quality control",
+      "basis": "per_book",
+      "worker_role": "technician",
+      "worker_min": 30,
+      "machine_min": 0,
+      "machine_id": ""
+    },
+    {
+      "id": "box",
+      "name": "Box",
+      "basis": "per_book",
+      "worker_role": "operative",
+      "worker_min": 5,
+      "machine_min": 0,
+      "machine_id": ""
+    },
+    {
+      "id": "distribute_archive",
+      "name": "Distribute and archive copy",
+      "basis": "per_job",
+      "worker_role": "operative",
+      "worker_min": 15,
+      "machine_min": 0,
+      "machine_id": ""
+    }
+  ],
+  "material_price_breaks": [
+    {
+      "from_m2": 0,
+      "discount_bps": 0
+    },
+    {
+      "from_m2": 5,
+      "discount_bps": 300
+    },
+    {
+      "from_m2": 20,
+      "discount_bps": 600
+    },
+    {
+      "from_m2": 50,
+      "discount_bps": 1000
+    }
+  ],
+  "margin": {
+    "floor_bps": 1800,
+    "rush_adjust_bps": 500,
+    "rush_within_working_days": 5,
+    "volume_tiers": [
+      {
+        "from_books": 1,
+        "margin_bps": 3200
+      },
+      {
+        "from_books": 10,
+        "margin_bps": 2800
+      },
+      {
+        "from_books": 50,
+        "margin_bps": 2400
+      },
+      {
+        "from_books": 200,
+        "margin_bps": 2000
+      }
+    ],
+    "customer_tiers": [
+      {
+        "id": "standard",
+        "name": "Standard",
+        "adjust_bps": 0
+      },
+      {
+        "id": "trade",
+        "name": "Trade",
+        "adjust_bps": -300
+      },
+      {
+        "id": "key_account",
+        "name": "Key account",
+        "adjust_bps": -500
+      }
+    ]
+  },
+  "packaging": {
+    "pence_per_book": 85,
+    "weight_grams_per_book": 120
+  },
+  "shipping": [
+    {
+      "id": "standard_courier",
+      "name": "Standard courier",
+      "transit_working_days": 3,
+      "per_kg_over_pence": 95,
+      "bands": [
+        {
+          "up_to_kg": 5,
+          "pence": 695
+        },
+        {
+          "up_to_kg": 15,
+          "pence": 1295
+        },
+        {
+          "up_to_kg": 30,
+          "pence": 2195
+        },
+        {
+          "up_to_kg": 60,
+          "pence": 3995
+        }
+      ]
+    },
+    {
+      "id": "express_courier",
+      "name": "Next-day courier",
+      "transit_working_days": 1,
+      "per_kg_over_pence": 160,
+      "bands": [
+        {
+          "up_to_kg": 5,
+          "pence": 1595
+        },
+        {
+          "up_to_kg": 15,
+          "pence": 2695
+        },
+        {
+          "up_to_kg": 30,
+          "pence": 4295
+        },
+        {
+          "up_to_kg": 60,
+          "pence": 7495
+        }
+      ]
+    },
+    {
+      "id": "pallet",
+      "name": "Pallet",
+      "transit_working_days": 4,
+      "per_kg_over_pence": 40,
+      "bands": [
+        {
+          "up_to_kg": 200,
+          "pence": 6500
+        }
+      ]
+    }
+  ]
+}

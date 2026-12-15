@@ -1,0 +1,73 @@
+{
+  "version": "v1",
+  "effective_from": "2026-12-01",
+  "description": "Configuration constraints. Sample values for the prototype.",
+  "min_swatches_per_book": 4,
+  "max_distinct_swatches_per_book": 40,
+  "max_colourways": 24,
+  "min_books": 1,
+  "max_books": 500,
+  "defaults": {
+    "width_mm": 100,
+    "height_mm": 150,
+    "books": 10
+  },
+  "exception_detection": {
+    "swatch_tolerance_pct": 20,
+    "books_factor": 1.5,
+    "min_similar": 8,
+    "threshold": 3.5
+  },
+  "swatch_size_mm": {
+    "min_width": 40,
+    "max_width": 300,
+    "min_height": 40,
+    "max_height": 300
+  },
+  "allowed_binders": [
+    {
+      "id": "ring_binder",
+      "max_swatches": 60
+    },
+    {
+      "id": "screw_post",
+      "max_swatches": 40
+    },
+    {
+      "id": "stitched_spine",
+      "max_swatches": 24
+    }
+  ],
+  "forbidden_combinations": [
+    {
+      "id": "CMB-001",
+      "fabric_class": "sheer",
+      "edge": "folded_taped",
+      "message": "Tape shows through sheer fabric."
+    },
+    {
+      "id": "CMB-002",
+      "fabric_class": "pile",
+      "edge": "hot_knife",
+      "message": "Heat crushes the pile at the cut edge."
+    },
+    {
+      "id": "CMB-003",
+      "fabric_class": "coated",
+      "edge": "fray_check",
+      "message": "Fray check marks coated surfaces and is not needed."
+    },
+    {
+      "id": "CMB-004",
+      "fabric_class": "coated",
+      "binder": "stitched_spine",
+      "message": "A stitched spine cannot pierce coated material cleanly."
+    },
+    {
+      "id": "CMB-005",
+      "fabric_class": "sheer",
+      "binder": "screw_post",
+      "message": "Screw posts tear sheer fabric."
+    }
+  ]
+}

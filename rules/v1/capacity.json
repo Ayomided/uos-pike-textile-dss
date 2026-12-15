@@ -1,0 +1,1516 @@
+{
+  "version": "v1",
+  "effective_from": "2026-12-01",
+  "description": "Capacity. Booked load is synthetic sample data.",
+  "planning_utilisation_bps": 9000,
+  "overtime_bps": 1000,
+  "overtime_premium_bps": 5000,
+  "planning_horizon_days": 60,
+  "cheapest_slack_days": 3,
+  "shifts": [
+    {
+      "id": "day",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "start": "08:00",
+      "end": "16:30",
+      "break_minutes": 30
+    }
+  ],
+  "machines": [
+    {
+      "id": "cutter",
+      "count": 1,
+      "shift_id": "day"
+    },
+    {
+      "id": "overlocker",
+      "count": 2,
+      "shift_id": "day"
+    },
+    {
+      "id": "zigzag_machine",
+      "count": 2,
+      "shift_id": "day"
+    },
+    {
+      "id": "hot_knife",
+      "count": 1,
+      "shift_id": "day"
+    },
+    {
+      "id": "die_press",
+      "count": 1,
+      "shift_id": "day"
+    },
+    {
+      "id": "printer",
+      "count": 1,
+      "shift_id": "day"
+    },
+    {
+      "id": "punch",
+      "count": 1,
+      "shift_id": "day"
+    }
+  ],
+  "workers": [
+    {
+      "id": "operative",
+      "count": 6,
+      "shift_id": "day"
+    },
+    {
+      "id": "technician",
+      "count": 2,
+      "shift_id": "day"
+    }
+  ],
+  "booked": [
+    {
+      "date": "2026-12-14",
+      "resource": "worker:operative",
+      "minutes": 1220
+    },
+    {
+      "date": "2026-12-14",
+      "resource": "worker:technician",
+      "minutes": 790
+    },
+    {
+      "date": "2026-12-14",
+      "resource": "cutter",
+      "minutes": 315
+    },
+    {
+      "date": "2026-12-14",
+      "resource": "overlocker",
+      "minutes": 760
+    },
+    {
+      "date": "2026-12-14",
+      "resource": "zigzag_machine",
+      "minutes": 570
+    },
+    {
+      "date": "2026-12-14",
+      "resource": "hot_knife",
+      "minutes": 225
+    },
+    {
+      "date": "2026-12-14",
+      "resource": "die_press",
+      "minutes": 240
+    },
+    {
+      "date": "2026-12-14",
+      "resource": "printer",
+      "minutes": 390
+    },
+    {
+      "date": "2026-12-14",
+      "resource": "punch",
+      "minutes": 350
+    },
+    {
+      "date": "2026-12-15",
+      "resource": "worker:operative",
+      "minutes": 2160
+    },
+    {
+      "date": "2026-12-15",
+      "resource": "worker:technician",
+      "minutes": 700
+    },
+    {
+      "date": "2026-12-15",
+      "resource": "cutter",
+      "minutes": 395
+    },
+    {
+      "date": "2026-12-15",
+      "resource": "overlocker",
+      "minutes": 810
+    },
+    {
+      "date": "2026-12-15",
+      "resource": "zigzag_machine",
+      "minutes": 790
+    },
+    {
+      "date": "2026-12-15",
+      "resource": "hot_knife",
+      "minutes": 325
+    },
+    {
+      "date": "2026-12-15",
+      "resource": "die_press",
+      "minutes": 310
+    },
+    {
+      "date": "2026-12-15",
+      "resource": "printer",
+      "minutes": 270
+    },
+    {
+      "date": "2026-12-15",
+      "resource": "punch",
+      "minutes": 315
+    },
+    {
+      "date": "2026-12-16",
+      "resource": "worker:operative",
+      "minutes": 2070
+    },
+    {
+      "date": "2026-12-16",
+      "resource": "worker:technician",
+      "minutes": 740
+    },
+    {
+      "date": "2026-12-16",
+      "resource": "cutter",
+      "minutes": 210
+    },
+    {
+      "date": "2026-12-16",
+      "resource": "overlocker",
+      "minutes": 715
+    },
+    {
+      "date": "2026-12-16",
+      "resource": "zigzag_machine",
+      "minutes": 800
+    },
+    {
+      "date": "2026-12-16",
+      "resource": "hot_knife",
+      "minutes": 265
+    },
+    {
+      "date": "2026-12-16",
+      "resource": "die_press",
+      "minutes": 360
+    },
+    {
+      "date": "2026-12-16",
+      "resource": "printer",
+      "minutes": 360
+    },
+    {
+      "date": "2026-12-16",
+      "resource": "punch",
+      "minutes": 310
+    },
+    {
+      "date": "2026-12-17",
+      "resource": "worker:operative",
+      "minutes": 2375
+    },
+    {
+      "date": "2026-12-17",
+      "resource": "worker:technician",
+      "minutes": 650
+    },
+    {
+      "date": "2026-12-17",
+      "resource": "cutter",
+      "minutes": 335
+    },
+    {
+      "date": "2026-12-17",
+      "resource": "overlocker",
+      "minutes": 385
+    },
+    {
+      "date": "2026-12-17",
+      "resource": "zigzag_machine",
+      "minutes": 370
+    },
+    {
+      "date": "2026-12-17",
+      "resource": "hot_knife",
+      "minutes": 305
+    },
+    {
+      "date": "2026-12-17",
+      "resource": "die_press",
+      "minutes": 325
+    },
+    {
+      "date": "2026-12-17",
+      "resource": "printer",
+      "minutes": 175
+    },
+    {
+      "date": "2026-12-17",
+      "resource": "punch",
+      "minutes": 220
+    },
+    {
+      "date": "2026-12-18",
+      "resource": "worker:operative",
+      "minutes": 1555
+    },
+    {
+      "date": "2026-12-18",
+      "resource": "worker:technician",
+      "minutes": 410
+    },
+    {
+      "date": "2026-12-18",
+      "resource": "cutter",
+      "minutes": 280
+    },
+    {
+      "date": "2026-12-18",
+      "resource": "overlocker",
+      "minutes": 770
+    },
+    {
+      "date": "2026-12-18",
+      "resource": "zigzag_machine",
+      "minutes": 780
+    },
+    {
+      "date": "2026-12-18",
+      "resource": "hot_knife",
+      "minutes": 335
+    },
+    {
+      "date": "2026-12-18",
+      "resource": "die_press",
+      "minutes": 185
+    },
+    {
+      "date": "2026-12-18",
+      "resource": "printer",
+      "minutes": 335
+    },
+    {
+      "date": "2026-12-18",
+      "resource": "punch",
+      "minutes": 395
+    },
+    {
+      "date": "2026-12-21",
+      "resource": "worker:operative",
+      "minutes": 1855
+    },
+    {
+      "date": "2026-12-21",
+      "resource": "worker:technician",
+      "minutes": 620
+    },
+    {
+      "date": "2026-12-21",
+      "resource": "cutter",
+      "minutes": 395
+    },
+    {
+      "date": "2026-12-21",
+      "resource": "overlocker",
+      "minutes": 720
+    },
+    {
+      "date": "2026-12-21",
+      "resource": "zigzag_machine",
+      "minutes": 505
+    },
+    {
+      "date": "2026-12-21",
+      "resource": "hot_knife",
+      "minutes": 240
+    },
+    {
+      "date": "2026-12-21",
+      "resource": "die_press",
+      "minutes": 315
+    },
+    {
+      "date": "2026-12-21",
+      "resource": "printer",
+      "minutes": 255
+    },
+    {
+      "date": "2026-12-21",
+      "resource": "punch",
+      "minutes": 340
+    },
+    {
+      "date": "2026-12-22",
+      "resource": "worker:operative",
+      "minutes": 1300
+    },
+    {
+      "date": "2026-12-22",
+      "resource": "worker:technician",
+      "minutes": 705
+    },
+    {
+      "date": "2026-12-22",
+      "resource": "cutter",
+      "minutes": 265
+    },
+    {
+      "date": "2026-12-22",
+      "resource": "overlocker",
+      "minutes": 520
+    },
+    {
+      "date": "2026-12-22",
+      "resource": "zigzag_machine",
+      "minutes": 790
+    },
+    {
+      "date": "2026-12-22",
+      "resource": "hot_knife",
+      "minutes": 370
+    },
+    {
+      "date": "2026-12-22",
+      "resource": "die_press",
+      "minutes": 390
+    },
+    {
+      "date": "2026-12-22",
+      "resource": "printer",
+      "minutes": 245
+    },
+    {
+      "date": "2026-12-22",
+      "resource": "punch",
+      "minutes": 220
+    },
+    {
+      "date": "2026-12-23",
+      "resource": "worker:operative",
+      "minutes": 1100
+    },
+    {
+      "date": "2026-12-23",
+      "resource": "worker:technician",
+      "minutes": 400
+    },
+    {
+      "date": "2026-12-23",
+      "resource": "cutter",
+      "minutes": 290
+    },
+    {
+      "date": "2026-12-23",
+      "resource": "overlocker",
+      "minutes": 425
+    },
+    {
+      "date": "2026-12-23",
+      "resource": "zigzag_machine",
+      "minutes": 730
+    },
+    {
+      "date": "2026-12-23",
+      "resource": "hot_knife",
+      "minutes": 195
+    },
+    {
+      "date": "2026-12-23",
+      "resource": "die_press",
+      "minutes": 290
+    },
+    {
+      "date": "2026-12-23",
+      "resource": "printer",
+      "minutes": 200
+    },
+    {
+      "date": "2026-12-23",
+      "resource": "punch",
+      "minutes": 250
+    },
+    {
+      "date": "2026-12-24",
+      "resource": "worker:operative",
+      "minutes": 1885
+    },
+    {
+      "date": "2026-12-24",
+      "resource": "worker:technician",
+      "minutes": 745
+    },
+    {
+      "date": "2026-12-24",
+      "resource": "cutter",
+      "minutes": 195
+    },
+    {
+      "date": "2026-12-24",
+      "resource": "overlocker",
+      "minutes": 790
+    },
+    {
+      "date": "2026-12-24",
+      "resource": "zigzag_machine",
+      "minutes": 540
+    },
+    {
+      "date": "2026-12-24",
+      "resource": "hot_knife",
+      "minutes": 330
+    },
+    {
+      "date": "2026-12-24",
+      "resource": "die_press",
+      "minutes": 380
+    },
+    {
+      "date": "2026-12-24",
+      "resource": "printer",
+      "minutes": 385
+    },
+    {
+      "date": "2026-12-24",
+      "resource": "punch",
+      "minutes": 310
+    },
+    {
+      "date": "2026-12-29",
+      "resource": "worker:operative",
+      "minutes": 1525
+    },
+    {
+      "date": "2026-12-29",
+      "resource": "worker:technician",
+      "minutes": 640
+    },
+    {
+      "date": "2026-12-29",
+      "resource": "cutter",
+      "minutes": 270
+    },
+    {
+      "date": "2026-12-29",
+      "resource": "overlocker",
+      "minutes": 695
+    },
+    {
+      "date": "2026-12-29",
+      "resource": "zigzag_machine",
+      "minutes": 380
+    },
+    {
+      "date": "2026-12-29",
+      "resource": "hot_knife",
+      "minutes": 365
+    },
+    {
+      "date": "2026-12-29",
+      "resource": "die_press",
+      "minutes": 385
+    },
+    {
+      "date": "2026-12-29",
+      "resource": "printer",
+      "minutes": 185
+    },
+    {
+      "date": "2026-12-29",
+      "resource": "punch",
+      "minutes": 185
+    },
+    {
+      "date": "2026-12-30",
+      "resource": "worker:operative",
+      "minutes": 1575
+    },
+    {
+      "date": "2026-12-30",
+      "resource": "worker:technician",
+      "minutes": 805
+    },
+    {
+      "date": "2026-12-30",
+      "resource": "cutter",
+      "minutes": 400
+    },
+    {
+      "date": "2026-12-30",
+      "resource": "overlocker",
+      "minutes": 620
+    },
+    {
+      "date": "2026-12-30",
+      "resource": "zigzag_machine",
+      "minutes": 705
+    },
+    {
+      "date": "2026-12-30",
+      "resource": "hot_knife",
+      "minutes": 350
+    },
+    {
+      "date": "2026-12-30",
+      "resource": "die_press",
+      "minutes": 305
+    },
+    {
+      "date": "2026-12-30",
+      "resource": "printer",
+      "minutes": 360
+    },
+    {
+      "date": "2026-12-30",
+      "resource": "punch",
+      "minutes": 400
+    },
+    {
+      "date": "2026-12-31",
+      "resource": "worker:operative",
+      "minutes": 2410
+    },
+    {
+      "date": "2026-12-31",
+      "resource": "worker:technician",
+      "minutes": 460
+    },
+    {
+      "date": "2026-12-31",
+      "resource": "cutter",
+      "minutes": 280
+    },
+    {
+      "date": "2026-12-31",
+      "resource": "overlocker",
+      "minutes": 685
+    },
+    {
+      "date": "2026-12-31",
+      "resource": "zigzag_machine",
+      "minutes": 655
+    },
+    {
+      "date": "2026-12-31",
+      "resource": "hot_knife",
+      "minutes": 190
+    },
+    {
+      "date": "2026-12-31",
+      "resource": "die_press",
+      "minutes": 300
+    },
+    {
+      "date": "2026-12-31",
+      "resource": "printer",
+      "minutes": 335
+    },
+    {
+      "date": "2026-12-31",
+      "resource": "punch",
+      "minutes": 175
+    },
+    {
+      "date": "2027-01-04",
+      "resource": "worker:operative",
+      "minutes": 2065
+    },
+    {
+      "date": "2027-01-04",
+      "resource": "worker:technician",
+      "minutes": 465
+    },
+    {
+      "date": "2027-01-04",
+      "resource": "cutter",
+      "minutes": 245
+    },
+    {
+      "date": "2027-01-04",
+      "resource": "overlocker",
+      "minutes": 815
+    },
+    {
+      "date": "2027-01-04",
+      "resource": "zigzag_machine",
+      "minutes": 390
+    },
+    {
+      "date": "2027-01-04",
+      "resource": "hot_knife",
+      "minutes": 345
+    },
+    {
+      "date": "2027-01-04",
+      "resource": "die_press",
+      "minutes": 255
+    },
+    {
+      "date": "2027-01-04",
+      "resource": "printer",
+      "minutes": 185
+    },
+    {
+      "date": "2027-01-04",
+      "resource": "punch",
+      "minutes": 220
+    },
+    {
+      "date": "2027-01-05",
+      "resource": "worker:operative",
+      "minutes": 1775
+    },
+    {
+      "date": "2027-01-05",
+      "resource": "worker:technician",
+      "minutes": 790
+    },
+    {
+      "date": "2027-01-05",
+      "resource": "cutter",
+      "minutes": 170
+    },
+    {
+      "date": "2027-01-05",
+      "resource": "overlocker",
+      "minutes": 625
+    },
+    {
+      "date": "2027-01-05",
+      "resource": "zigzag_machine",
+      "minutes": 685
+    },
+    {
+      "date": "2027-01-05",
+      "resource": "hot_knife",
+      "minutes": 200
+    },
+    {
+      "date": "2027-01-05",
+      "resource": "die_press",
+      "minutes": 195
+    },
+    {
+      "date": "2027-01-05",
+      "resource": "printer",
+      "minutes": 290
+    },
+    {
+      "date": "2027-01-05",
+      "resource": "punch",
+      "minutes": 400
+    },
+    {
+      "date": "2027-01-06",
+      "resource": "worker:operative",
+      "minutes": 1135
+    },
+    {
+      "date": "2027-01-06",
+      "resource": "worker:technician",
+      "minutes": 700
+    },
+    {
+      "date": "2027-01-06",
+      "resource": "cutter",
+      "minutes": 320
+    },
+    {
+      "date": "2027-01-06",
+      "resource": "overlocker",
+      "minutes": 400
+    },
+    {
+      "date": "2027-01-06",
+      "resource": "zigzag_machine",
+      "minutes": 345
+    },
+    {
+      "date": "2027-01-06",
+      "resource": "hot_knife",
+      "minutes": 255
+    },
+    {
+      "date": "2027-01-06",
+      "resource": "die_press",
+      "minutes": 370
+    },
+    {
+      "date": "2027-01-06",
+      "resource": "printer",
+      "minutes": 185
+    },
+    {
+      "date": "2027-01-06",
+      "resource": "punch",
+      "minutes": 355
+    },
+    {
+      "date": "2027-01-07",
+      "resource": "worker:operative",
+      "minutes": 2240
+    },
+    {
+      "date": "2027-01-07",
+      "resource": "worker:technician",
+      "minutes": 805
+    },
+    {
+      "date": "2027-01-07",
+      "resource": "cutter",
+      "minutes": 260
+    },
+    {
+      "date": "2027-01-07",
+      "resource": "overlocker",
+      "minutes": 655
+    },
+    {
+      "date": "2027-01-07",
+      "resource": "zigzag_machine",
+      "minutes": 480
+    },
+    {
+      "date": "2027-01-07",
+      "resource": "hot_knife",
+      "minutes": 290
+    },
+    {
+      "date": "2027-01-07",
+      "resource": "die_press",
+      "minutes": 355
+    },
+    {
+      "date": "2027-01-07",
+      "resource": "printer",
+      "minutes": 210
+    },
+    {
+      "date": "2027-01-07",
+      "resource": "punch",
+      "minutes": 390
+    },
+    {
+      "date": "2027-01-08",
+      "resource": "worker:operative",
+      "minutes": 1920
+    },
+    {
+      "date": "2027-01-08",
+      "resource": "worker:technician",
+      "minutes": 785
+    },
+    {
+      "date": "2027-01-08",
+      "resource": "cutter",
+      "minutes": 210
+    },
+    {
+      "date": "2027-01-08",
+      "resource": "overlocker",
+      "minutes": 510
+    },
+    {
+      "date": "2027-01-08",
+      "resource": "zigzag_machine",
+      "minutes": 335
+    },
+    {
+      "date": "2027-01-08",
+      "resource": "hot_knife",
+      "minutes": 215
+    },
+    {
+      "date": "2027-01-08",
+      "resource": "die_press",
+      "minutes": 265
+    },
+    {
+      "date": "2027-01-08",
+      "resource": "printer",
+      "minutes": 325
+    },
+    {
+      "date": "2027-01-08",
+      "resource": "punch",
+      "minutes": 355
+    },
+    {
+      "date": "2027-01-11",
+      "resource": "worker:operative",
+      "minutes": 1275
+    },
+    {
+      "date": "2027-01-11",
+      "resource": "worker:technician",
+      "minutes": 420
+    },
+    {
+      "date": "2027-01-11",
+      "resource": "cutter",
+      "minutes": 295
+    },
+    {
+      "date": "2027-01-11",
+      "resource": "overlocker",
+      "minutes": 385
+    },
+    {
+      "date": "2027-01-11",
+      "resource": "zigzag_machine",
+      "minutes": 440
+    },
+    {
+      "date": "2027-01-11",
+      "resource": "hot_knife",
+      "minutes": 170
+    },
+    {
+      "date": "2027-01-11",
+      "resource": "die_press",
+      "minutes": 275
+    },
+    {
+      "date": "2027-01-11",
+      "resource": "printer",
+      "minutes": 360
+    },
+    {
+      "date": "2027-01-11",
+      "resource": "punch",
+      "minutes": 275
+    },
+    {
+      "date": "2027-01-12",
+      "resource": "worker:operative",
+      "minutes": 1620
+    },
+    {
+      "date": "2027-01-12",
+      "resource": "worker:technician",
+      "minutes": 780
+    },
+    {
+      "date": "2027-01-12",
+      "resource": "cutter",
+      "minutes": 285
+    },
+    {
+      "date": "2027-01-12",
+      "resource": "overlocker",
+      "minutes": 475
+    },
+    {
+      "date": "2027-01-12",
+      "resource": "zigzag_machine",
+      "minutes": 440
+    },
+    {
+      "date": "2027-01-12",
+      "resource": "hot_knife",
+      "minutes": 220
+    },
+    {
+      "date": "2027-01-12",
+      "resource": "die_press",
+      "minutes": 240
+    },
+    {
+      "date": "2027-01-12",
+      "resource": "printer",
+      "minutes": 295
+    },
+    {
+      "date": "2027-01-12",
+      "resource": "punch",
+      "minutes": 215
+    },
+    {
+      "date": "2027-01-13",
+      "resource": "worker:operative",
+      "minutes": 1600
+    },
+    {
+      "date": "2027-01-13",
+      "resource": "worker:technician",
+      "minutes": 765
+    },
+    {
+      "date": "2027-01-13",
+      "resource": "cutter",
+      "minutes": 250
+    },
+    {
+      "date": "2027-01-13",
+      "resource": "overlocker",
+      "minutes": 495
+    },
+    {
+      "date": "2027-01-13",
+      "resource": "zigzag_machine",
+      "minutes": 420
+    },
+    {
+      "date": "2027-01-13",
+      "resource": "hot_knife",
+      "minutes": 300
+    },
+    {
+      "date": "2027-01-13",
+      "resource": "die_press",
+      "minutes": 365
+    },
+    {
+      "date": "2027-01-13",
+      "resource": "printer",
+      "minutes": 225
+    },
+    {
+      "date": "2027-01-13",
+      "resource": "punch",
+      "minutes": 390
+    },
+    {
+      "date": "2027-01-14",
+      "resource": "worker:operative",
+      "minutes": 2390
+    },
+    {
+      "date": "2027-01-14",
+      "resource": "worker:technician",
+      "minutes": 590
+    },
+    {
+      "date": "2027-01-14",
+      "resource": "cutter",
+      "minutes": 340
+    },
+    {
+      "date": "2027-01-14",
+      "resource": "overlocker",
+      "minutes": 735
+    },
+    {
+      "date": "2027-01-14",
+      "resource": "zigzag_machine",
+      "minutes": 815
+    },
+    {
+      "date": "2027-01-14",
+      "resource": "hot_knife",
+      "minutes": 245
+    },
+    {
+      "date": "2027-01-14",
+      "resource": "die_press",
+      "minutes": 225
+    },
+    {
+      "date": "2027-01-14",
+      "resource": "printer",
+      "minutes": 370
+    },
+    {
+      "date": "2027-01-14",
+      "resource": "punch",
+      "minutes": 265
+    },
+    {
+      "date": "2027-01-15",
+      "resource": "worker:operative",
+      "minutes": 1195
+    },
+    {
+      "date": "2027-01-15",
+      "resource": "worker:technician",
+      "minutes": 410
+    },
+    {
+      "date": "2027-01-15",
+      "resource": "cutter",
+      "minutes": 190
+    },
+    {
+      "date": "2027-01-15",
+      "resource": "overlocker",
+      "minutes": 660
+    },
+    {
+      "date": "2027-01-15",
+      "resource": "zigzag_machine",
+      "minutes": 470
+    },
+    {
+      "date": "2027-01-15",
+      "resource": "hot_knife",
+      "minutes": 390
+    },
+    {
+      "date": "2027-01-15",
+      "resource": "die_press",
+      "minutes": 400
+    },
+    {
+      "date": "2027-01-15",
+      "resource": "printer",
+      "minutes": 190
+    },
+    {
+      "date": "2027-01-15",
+      "resource": "punch",
+      "minutes": 220
+    },
+    {
+      "date": "2027-01-18",
+      "resource": "worker:operative",
+      "minutes": 1425
+    },
+    {
+      "date": "2027-01-18",
+      "resource": "worker:technician",
+      "minutes": 515
+    },
+    {
+      "date": "2027-01-18",
+      "resource": "cutter",
+      "minutes": 215
+    },
+    {
+      "date": "2027-01-18",
+      "resource": "overlocker",
+      "minutes": 670
+    },
+    {
+      "date": "2027-01-18",
+      "resource": "zigzag_machine",
+      "minutes": 685
+    },
+    {
+      "date": "2027-01-18",
+      "resource": "hot_knife",
+      "minutes": 210
+    },
+    {
+      "date": "2027-01-18",
+      "resource": "die_press",
+      "minutes": 355
+    },
+    {
+      "date": "2027-01-18",
+      "resource": "printer",
+      "minutes": 390
+    },
+    {
+      "date": "2027-01-18",
+      "resource": "punch",
+      "minutes": 385
+    },
+    {
+      "date": "2027-01-19",
+      "resource": "worker:operative",
+      "minutes": 1370
+    },
+    {
+      "date": "2027-01-19",
+      "resource": "worker:technician",
+      "minutes": 590
+    },
+    {
+      "date": "2027-01-19",
+      "resource": "cutter",
+      "minutes": 370
+    },
+    {
+      "date": "2027-01-19",
+      "resource": "overlocker",
+      "minutes": 765
+    },
+    {
+      "date": "2027-01-19",
+      "resource": "zigzag_machine",
+      "minutes": 385
+    },
+    {
+      "date": "2027-01-19",
+      "resource": "hot_knife",
+      "minutes": 400
+    },
+    {
+      "date": "2027-01-19",
+      "resource": "die_press",
+      "minutes": 225
+    },
+    {
+      "date": "2027-01-19",
+      "resource": "printer",
+      "minutes": 195
+    },
+    {
+      "date": "2027-01-19",
+      "resource": "punch",
+      "minutes": 400
+    },
+    {
+      "date": "2027-01-20",
+      "resource": "worker:operative",
+      "minutes": 2110
+    },
+    {
+      "date": "2027-01-20",
+      "resource": "worker:technician",
+      "minutes": 650
+    },
+    {
+      "date": "2027-01-20",
+      "resource": "cutter",
+      "minutes": 250
+    },
+    {
+      "date": "2027-01-20",
+      "resource": "overlocker",
+      "minutes": 465
+    },
+    {
+      "date": "2027-01-20",
+      "resource": "zigzag_machine",
+      "minutes": 775
+    },
+    {
+      "date": "2027-01-20",
+      "resource": "hot_knife",
+      "minutes": 325
+    },
+    {
+      "date": "2027-01-20",
+      "resource": "die_press",
+      "minutes": 205
+    },
+    {
+      "date": "2027-01-20",
+      "resource": "printer",
+      "minutes": 270
+    },
+    {
+      "date": "2027-01-20",
+      "resource": "punch",
+      "minutes": 260
+    },
+    {
+      "date": "2027-01-21",
+      "resource": "worker:operative",
+      "minutes": 1535
+    },
+    {
+      "date": "2027-01-21",
+      "resource": "worker:technician",
+      "minutes": 645
+    },
+    {
+      "date": "2027-01-21",
+      "resource": "cutter",
+      "minutes": 170
+    },
+    {
+      "date": "2027-01-21",
+      "resource": "overlocker",
+      "minutes": 810
+    },
+    {
+      "date": "2027-01-21",
+      "resource": "zigzag_machine",
+      "minutes": 715
+    },
+    {
+      "date": "2027-01-21",
+      "resource": "hot_knife",
+      "minutes": 290
+    },
+    {
+      "date": "2027-01-21",
+      "resource": "die_press",
+      "minutes": 190
+    },
+    {
+      "date": "2027-01-21",
+      "resource": "printer",
+      "minutes": 250
+    },
+    {
+      "date": "2027-01-21",
+      "resource": "punch",
+      "minutes": 190
+    },
+    {
+      "date": "2027-01-22",
+      "resource": "worker:operative",
+      "minutes": 1195
+    },
+    {
+      "date": "2027-01-22",
+      "resource": "worker:technician",
+      "minutes": 610
+    },
+    {
+      "date": "2027-01-22",
+      "resource": "cutter",
+      "minutes": 200
+    },
+    {
+      "date": "2027-01-22",
+      "resource": "overlocker",
+      "minutes": 480
+    },
+    {
+      "date": "2027-01-22",
+      "resource": "zigzag_machine",
+      "minutes": 490
+    },
+    {
+      "date": "2027-01-22",
+      "resource": "hot_knife",
+      "minutes": 290
+    },
+    {
+      "date": "2027-01-22",
+      "resource": "die_press",
+      "minutes": 360
+    },
+    {
+      "date": "2027-01-22",
+      "resource": "printer",
+      "minutes": 385
+    },
+    {
+      "date": "2027-01-22",
+      "resource": "punch",
+      "minutes": 220
+    },
+    {
+      "date": "2027-01-25",
+      "resource": "worker:operative",
+      "minutes": 2195
+    },
+    {
+      "date": "2027-01-25",
+      "resource": "worker:technician",
+      "minutes": 650
+    },
+    {
+      "date": "2027-01-25",
+      "resource": "cutter",
+      "minutes": 385
+    },
+    {
+      "date": "2027-01-25",
+      "resource": "overlocker",
+      "minutes": 690
+    },
+    {
+      "date": "2027-01-25",
+      "resource": "zigzag_machine",
+      "minutes": 455
+    },
+    {
+      "date": "2027-01-25",
+      "resource": "hot_knife",
+      "minutes": 340
+    },
+    {
+      "date": "2027-01-25",
+      "resource": "die_press",
+      "minutes": 340
+    },
+    {
+      "date": "2027-01-25",
+      "resource": "printer",
+      "minutes": 220
+    },
+    {
+      "date": "2027-01-25",
+      "resource": "punch",
+      "minutes": 375
+    },
+    {
+      "date": "2027-01-26",
+      "resource": "worker:operative",
+      "minutes": 2290
+    },
+    {
+      "date": "2027-01-26",
+      "resource": "worker:technician",
+      "minutes": 475
+    },
+    {
+      "date": "2027-01-26",
+      "resource": "cutter",
+      "minutes": 395
+    },
+    {
+      "date": "2027-01-26",
+      "resource": "overlocker",
+      "minutes": 595
+    },
+    {
+      "date": "2027-01-26",
+      "resource": "zigzag_machine",
+      "minutes": 355
+    },
+    {
+      "date": "2027-01-26",
+      "resource": "hot_knife",
+      "minutes": 210
+    },
+    {
+      "date": "2027-01-26",
+      "resource": "die_press",
+      "minutes": 300
+    },
+    {
+      "date": "2027-01-26",
+      "resource": "printer",
+      "minutes": 305
+    },
+    {
+      "date": "2027-01-26",
+      "resource": "punch",
+      "minutes": 375
+    },
+    {
+      "date": "2027-01-27",
+      "resource": "worker:operative",
+      "minutes": 2405
+    },
+    {
+      "date": "2027-01-27",
+      "resource": "worker:technician",
+      "minutes": 490
+    },
+    {
+      "date": "2027-01-27",
+      "resource": "cutter",
+      "minutes": 200
+    },
+    {
+      "date": "2027-01-27",
+      "resource": "overlocker",
+      "minutes": 760
+    },
+    {
+      "date": "2027-01-27",
+      "resource": "zigzag_machine",
+      "minutes": 425
+    },
+    {
+      "date": "2027-01-27",
+      "resource": "hot_knife",
+      "minutes": 290
+    },
+    {
+      "date": "2027-01-27",
+      "resource": "die_press",
+      "minutes": 380
+    },
+    {
+      "date": "2027-01-27",
+      "resource": "printer",
+      "minutes": 295
+    },
+    {
+      "date": "2027-01-27",
+      "resource": "punch",
+      "minutes": 215
+    },
+    {
+      "date": "2027-01-28",
+      "resource": "worker:operative",
+      "minutes": 2195
+    },
+    {
+      "date": "2027-01-28",
+      "resource": "worker:technician",
+      "minutes": 415
+    },
+    {
+      "date": "2027-01-28",
+      "resource": "cutter",
+      "minutes": 400
+    },
+    {
+      "date": "2027-01-28",
+      "resource": "overlocker",
+      "minutes": 515
+    },
+    {
+      "date": "2027-01-28",
+      "resource": "zigzag_machine",
+      "minutes": 765
+    },
+    {
+      "date": "2027-01-28",
+      "resource": "hot_knife",
+      "minutes": 245
+    },
+    {
+      "date": "2027-01-28",
+      "resource": "die_press",
+      "minutes": 205
+    },
+    {
+      "date": "2027-01-28",
+      "resource": "printer",
+      "minutes": 340
+    },
+    {
+      "date": "2027-01-28",
+      "resource": "punch",
+      "minutes": 250
+    },
+    {
+      "date": "2027-01-29",
+      "resource": "worker:operative",
+      "minutes": 1095
+    },
+    {
+      "date": "2027-01-29",
+      "resource": "worker:technician",
+      "minutes": 630
+    },
+    {
+      "date": "2027-01-29",
+      "resource": "cutter",
+      "minutes": 310
+    },
+    {
+      "date": "2027-01-29",
+      "resource": "overlocker",
+      "minutes": 720
+    },
+    {
+      "date": "2027-01-29",
+      "resource": "zigzag_machine",
+      "minutes": 405
+    },
+    {
+      "date": "2027-01-29",
+      "resource": "hot_knife",
+      "minutes": 230
+    },
+    {
+      "date": "2027-01-29",
+      "resource": "die_press",
+      "minutes": 235
+    },
+    {
+      "date": "2027-01-29",
+      "resource": "printer",
+      "minutes": 315
+    },
+    {
+      "date": "2027-01-29",
+      "resource": "punch",
+      "minutes": 370
+    }
+  ]
+}
