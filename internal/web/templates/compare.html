@@ -1,0 +1,122 @@
+{{define "card"}}
+<article class="card {{if .Selected}}is-selected{{end}} {{if .Dimmed}}is-dimmed{{end}} {{if eq .Key "suggested"}}card-suggested{{end}}" aria-labelledby="h-{{.Key}}">
+  <h2 class="card-title" id="h-{{.Key}}">{{upper .Title}}</h2>
+  {{if .Empty}}
+    <p class="empty">No cheaper equivalent was found inside the rules.</p>
+  {{else}}
+  <div class="card-body">
+    <img class="strip" src="{{.StripURL}}" width="160" height="213" alt="Colours in this book">
+    <div class="panel">
+      <p class="summary">{{.Materials}} materials &middot; {{.Colourways}} colourways<br>{{.Edges}}</p>
+      {{if .Breakdown}}
+      <div class="breakdown">
+        {{range .Groups}}
+        <section class="bd-group">
+          <h3 class="bd-title"><span>{{.Name}}</span><span>{{moneyi .Subtotal}}</span></h3>
+          {{range .Lines}}
+          <details class="bd-line">
+            <summary><span>{{.Description}}</span><span class="leader" aria-hidden="true"></span><span>{{money .Amount}}</span></summary>
+            <p class="small">Rule <code>{{.Rule}}</code></p>
+            <ul class="small">{{range .Inputs}}<li>{{.Key}}: {{.Value}}</li>{{end}}</ul>
+          </details>
+          {{end}}
+        </section>
+        {{end}}
+      </div>
+      {{end}}
+      {{if gt .Saving 0}}<p class="saving">saves {{moneyi .Saving}}</p>{{end}}
+      <dl class="totals">
+        <div><dt>Base Cost</dt><dd>{{money .Opt.Result.BaseCost}}</dd></div>
+        <div><dt>Est. Delivery</dt><dd>{{date .Opt.Plan.Delivery}}</dd></div>
+      </dl>
+      <p class="plan-note">Planned by the {{.PlanSource}}{{if .PlanMode}} for {{if eq .PlanMode "cheapest"}}lowest cost{{else}}earliest delivery{{end}}{{end}}.</p>
+    </div>
+  </div>
+  {{if .Overtime}}<p class="small plan-extra">Needs {{.Overtime}}.</p>{{end}}
+  {{if .Drivers}}
+  <details class="explain">
+    <summary>What drives this date</summary>
+    <ul>{{range .Drivers}}<li>{{.}}</li>{{end}}</ul>
+  </details>
+  {{end}}
+  {{if .Explanation}}
+  <details class="explain">
+    <summary>See explanation</summary>
+    <ul>{{range .Explanation}}<li>{{.}}</li>{{end}}{{if .ShiftText}}<li>{{.ShiftText}}</li>{{end}}</ul>
+  </details>
+  {{end}}
+  {{end}}
+</article>
+{{end}}
+
+{{define "content"}}{{with .Body}}
+<div class="title-row">
+  <h1 class="page-title">Quote <span class="sep" aria-hidden="true">|</span> <span class="ref">{{.Q.DisplayRef}}</span> <span class="badge badge-{{.Q.Status}}">{{.Q.Status}}</span></h1>
+</div>
+<dl class="meta">
+  <div><dt>Client</dt><dd>{{.Q.Client}}</dd></div>
+  <div><dt>Delivery method</dt><dd>{{range .Ev.Env.Set.Costing.Shipping}}{{if eq .ID $.Body.Q.Spec.ShippingMethodID}}{{.Name}}{{end}}{{end}}</dd></div>
+  <div><dt>Expected delivery date</dt><dd>{{date .Q.ExpectedDate}}</dd></div>
+</dl>
+
+{{if .Fallback}}<p class="msg msg-warning" role="alert">Delivery dates come from the fallback capacity check, because {{.Fallback}}. They are rougher estimates and ignore the order of the production steps.</p>{{end}}
+{{if .Late}}<p class="msg msg-warning">Your configuration is estimated to arrive on {{date .Yours.Opt.Plan.Delivery}}, after the date required ({{date .Q.ExpectedDate}}). The estimate comes from the {{.Yours.Opt.Plan.Source}}.</p>{{end}}
+{{if .Ev.Rush}}<p class="msg msg-info">The date required is inside the rush window, so a rush margin is included.</p>{{end}}
+
+<form method="get" action="/quotes/{{.Q.ID}}/compare" class="toggles">
+  <input type="hidden" name="v" value="1">
+  <label class="check plan-choice">Plan for
+    <select name="plan" data-autosubmit>
+      <option value="earliest" {{if eq .Mode "earliest"}}selected{{end}}>Earliest delivery</option>
+      <option value="cheapest" {{if eq .Mode "cheapest"}}selected{{end}}>Lowest cost within the date required</option>
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" name="breakdown" value="on" {{if .ShowBreakdown}}checked{{end}} data-autosubmit> See cost breakdown</label>
+  <label class="check"><input type="checkbox" name="suggestions" value="on" {{if .ShowSuggestions}}checked{{end}} data-autosubmit> Include suggestions</label>
+  <noscript><button class="btn btn-small" type="submit">Update</button></noscript>
+</form>
+
+<div class="cards" id="cards">
+  <div>
+    {{template "card" .Yours}}
+    {{template "pick" (pickData . .Yours)}}
+  </div>
+  {{if .Suggested}}
+  <div>
+    {{template "card" .Suggested}}
+    {{template "pick" (pickData . .Suggested)}}
+  </div>
+  {{end}}
+</div>
+<p class="muted small">All prices exclude shipping costs and VAT.</p>
+
+{{if .Chosen}}{{if .NeedsApproval}}
+<section class="msg-box" aria-labelledby="appr-h">
+  <h2 id="appr-h" class="section-title">Manager approval</h2>
+  <p>{{.Chosen.Result.ApprovalReason}}</p>
+  {{if .Approved}}<p class="msg msg-ok">Approved by {{.Q.ApprovedBy}}.</p>
+  {{else if .CanApprove}}
+  <form method="post" action="/quotes/{{.Q.ID}}/approve">
+    {{if .ShowBreakdown}}<input type="hidden" name="breakdown" value="on">{{end}}{{if .ShowSuggestions}}<input type="hidden" name="suggestions" value="on">{{end}}<input type="hidden" name="plan" value="{{.Mode}}">
+    <button class="btn btn-primary" type="submit">Approve margin</button>
+  </form>
+  {{else}}<p class="muted">Waiting for a manager to approve.</p>{{end}}
+</section>
+{{end}}{{end}}
+{{end}}{{end}}
+
+{{define "pick"}}
+{{if .CanSelect}}{{if not .Card.Empty}}
+<form method="post" action="/quotes/{{.QuoteID}}/select" class="pick">
+  {{if .Breakdown}}<input type="hidden" name="breakdown" value="on">{{end}}{{if .Suggestions}}<input type="hidden" name="suggestions" value="on">{{end}}<input type="hidden" name="plan" value="{{.Mode}}">
+  {{if .Card.Selected}}
+    <input type="hidden" name="option" value="">
+    <button class="btn btn-primary" type="submit">Remove quote</button>
+  {{else}}
+    <input type="hidden" name="option" value="{{.Card.Key}}">
+    <button class="btn btn-outline" type="submit" {{if .Card.Dimmed}}disabled{{end}}>Select quote</button>
+  {{end}}
+</form>
+{{end}}
+{{end}}
+{{end}}

@@ -1,0 +1,14 @@
+{{define "content"}}
+<h1 class="page-title">Sign in</h1>
+<p class="lede">This prototype has no passwords. Choose who you are signing in as. Each role can do different things.</p>
+<ul class="user-list">
+{{range .Body}}
+  <li>
+    <form method="post" action="/login">
+      <input type="hidden" name="user" value="{{.ID}}">
+      <button class="btn btn-outline user-choice" type="submit"><strong>{{.Name}}</strong><span class="muted">{{.Role}}</span></button>
+    </form>
+  </li>
+{{end}}
+</ul>
+{{end}}

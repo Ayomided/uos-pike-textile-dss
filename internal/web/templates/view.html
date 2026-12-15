@@ -1,0 +1,71 @@
+{{define "content"}}{{with .Body}}
+<div class="title-row">
+  <h1 class="page-title">Quote <span class="sep" aria-hidden="true">|</span> <span class="ref">{{.Q.DisplayRef}}</span> <span class="badge badge-{{.Status}}">{{.Status}}</span></h1>
+  <p class="actions no-print">
+    {{if .CanRespond}}
+    <form method="post" action="/quotes/{{.Q.ID}}/respond" class="inline"><input type="hidden" name="answer" value="accept"><button class="btn btn-primary" type="submit">Mark accepted</button></form>
+    <form method="post" action="/quotes/{{.Q.ID}}/respond" class="inline"><input type="hidden" name="answer" value="reject"><button class="btn btn-outline" type="submit">Mark rejected</button></form>
+    {{end}}
+    {{if .CanRevise}}<form method="post" action="/quotes/{{.Q.ID}}/revise" class="inline"><button class="btn btn-outline" type="submit">Revise</button></form>{{end}}
+    {{if .Frozen}}<button class="btn btn-outline" type="button" data-print>Print</button>{{end}}
+  </p>
+</div>
+
+<dl class="meta">
+  <div><dt>Client</dt><dd>{{.Q.Client}}</dd></div>
+  <div><dt>Contact</dt><dd>{{.Q.Contact}}</dd></div>
+  <div><dt>Contact address</dt><dd class="pre">{{.Q.ContactAddress}}</dd></div>
+  <div><dt>Delivery address</dt><dd class="pre">{{.Q.DeliveryAddress}}</dd></div>
+  <div><dt>Designer</dt><dd>{{.Q.DesignerName}}</dd></div>
+  <div><dt>Date required</dt><dd>{{date .Q.ExpectedDate}}</dd></div>
+  <div><dt>Estimated delivery</dt><dd>{{date .Q.EstimatedDate}}</dd></div>
+  {{if .Frozen}}<div><dt>Issued</dt><dd>{{date .Q.IssuedAt}}</dd></div><div><dt>Valid until</dt><dd>{{date .Q.ValidUntil}}</dd></div>{{end}}
+  <div><dt>Rule set</dt><dd>{{.Q.RuleVersion}}</dd></div>
+</dl>
+
+<h2 class="section-title">Sample book</h2>
+<p>{{len .Rows}} swatches, {{.Spec.Books}} {{if eq .Spec.Books 1}}book{{else}}books{{end}}, {{.Spec.WidthMM}} by {{.Spec.HeightMM}} mm, {{.Binder}}, delivered by {{.Shipping}}.</p>
+{{if .Q.Notes}}<p class="pre">{{.Q.Notes}}</p>{{end}}
+<div class="table-wrap">
+<table class="table">
+  <caption class="visually-hidden">Swatches</caption>
+  <thead><tr><th scope="col">#</th><th scope="col">Preview</th><th scope="col">Fabric</th><th scope="col">Colour</th><th scope="col">Edge</th></tr></thead>
+  <tbody>
+  {{range .Rows}}<tr><th scope="row">{{.N}}</th><td><img class="preview preview-small" src="{{.PreviewURL}}" width="84" height="28" alt=""></td><td>{{.MaterialName}}</td><td>{{.ColourName}} <span class="muted small">{{.ColourID}}</span></td><td>{{.EdgeName}}</td></tr>{{end}}
+  </tbody>
+</table>
+</div>
+
+{{if .Res}}
+<h2 class="section-title">Price</h2>
+<table class="table price-table">
+  <caption class="visually-hidden">Price summary</caption>
+  <tbody>
+    <tr><th scope="row">Base cost</th><td class="num">{{money .Res.BaseCost}}</td></tr>
+    <tr><th scope="row">Margin ({{pct .Res.MarginBps}} of price)</th><td class="num">{{money .Res.MarginAmount}}</td></tr>
+    <tr><th scope="row">Price</th><td class="num">{{money .Res.Price}}</td></tr>
+    <tr><th scope="row">Packaging</th><td class="num">{{money .Res.Packaging}}</td></tr>
+    <tr><th scope="row">Shipping ({{kg .Res.WeightKg}})</th><td class="num">{{money .Res.Shipping}}</td></tr>
+    <tr><th scope="row">Net</th><td class="num">{{money .Res.Net}}</td></tr>
+    <tr><th scope="row">VAT</th><td class="num">{{money .Res.VAT}}</td></tr>
+    <tr class="total"><th scope="row">Total</th><td class="num">{{money .Res.Total}}</td></tr>
+  </tbody>
+</table>
+{{if .Res.RequiresApproval}}<p class="msg msg-warning">{{.Res.ApprovalReason}}{{if .Q.ApprovedBy}} Approved by {{.Q.ApprovedBy}}.{{end}}</p>{{end}}
+
+<h2 class="section-title">Cost breakdown</h2>
+<p class="muted small">Each line shows the rule and inputs behind it. Subtotals add up to the base cost of {{money .Res.BaseCost}}.</p>
+{{range .Groups}}
+<section class="bd-group light">
+  <h3 class="bd-title"><span>{{.Name}}</span><span>{{moneyi .Subtotal}}</span></h3>
+  {{range .Lines}}
+  <details class="bd-line">
+    <summary><span>{{.Description}}</span><span class="leader" aria-hidden="true"></span><span>{{money .Amount}}</span></summary>
+    <p class="small">Rule <code>{{.Rule}}</code></p>
+    <ul class="small">{{range .Inputs}}<li>{{.Key}}: {{.Value}}</li>{{end}}</ul>
+  </details>
+  {{end}}
+</section>
+{{end}}
+{{end}}
+{{end}}{{end}}

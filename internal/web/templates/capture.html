@@ -1,0 +1,204 @@
+{{define "content"}}{{with .Body}}
+<div class="title-row">
+  <h1 class="page-title">Quote <span class="sep" aria-hidden="true">|</span> <span class="ref">{{.Q.DisplayRef}}</span>
+    <span class="badge badge-{{.Q.Status}}">{{.Q.Status}}</span></h1>
+</div>
+
+{{if .Problems}}
+<div class="msg-box" id="problems" role="alert" aria-live="polite">
+  <p><strong>Check these before generating a quote:</strong></p>
+  <ul>{{range .Problems}}<li class="msg-{{.Severity}}">{{.Message}}</li>{{end}}</ul>
+</div>
+{{else}}<div id="problems" class="msg-box is-empty" aria-live="polite"></div>{{end}}
+
+<form method="post" action="/quotes/{{.Q.ID}}" id="capture" data-check-url="{{.CheckURL}}" novalidate>
+  <button type="submit" name="action" value="save" class="visually-hidden" tabindex="-1">Save</button>
+
+  <div class="two-col">
+    <div class="fields">
+      <div class="field"><label for="client">Client</label><input id="client" name="client" value="{{.Q.Client}}"
+          autocomplete="organization"></div>
+      <div class="field"><label for="contact">Contact</label><input id="contact" name="contact" value="{{.Q.Contact}}"
+          autocomplete="name"></div>
+      <div class="field"><label for="contact_address">Contact address</label><textarea id="contact_address"
+          name="contact_address" rows="2">{{.Q.ContactAddress}}</textarea></div>
+      <div class="field"><span class="label">Designer</span><span class="static">{{.Q.DesignerName}}</span></div>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="delivery_address">Delivery address</label><textarea id="delivery_address"
+          name="delivery_address" rows="2">{{.Q.DeliveryAddress}}</textarea></div>
+      <div class="field">
+        <label for="shipping_method">Delivery method</label>
+        <select id="shipping_method" name="shipping_method">
+          {{range .Set.Costing.Shipping}}<option value="{{.ID}}" {{if eq .ID
+            $.Body.Q.Spec.ShippingMethodID}}selected{{end}}>{{.Name}}</option>{{end}}
+        </select>
+        <div data-msg-field="shipping_method">{{range .Msgs "shipping_method"}}<p class="msg msg-{{.Severity}}">
+            {{.Message}}</p>{{end}}</div>
+      </div>
+      <div class="field">
+        <label for="expected_date">Expected delivery date</label>
+        <input id="expected_date" name="expected_date" type="date" value="{{iso .Q.ExpectedDate}}">
+        {{if .Rush}}<p class="msg msg-warning">This date is inside the rush window, so a rush margin applies.</p>{{end}}
+      </div>
+      <div class="field"><span class="label">Estimated delivery date</span><span class="static">{{if
+          .Q.EstimatedDate.IsZero}}Shown once the configuration is valid{{else}}{{date .Q.EstimatedDate}}{{end}}</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Sample Configuration</h2>
+  <div class="two-col">
+    <div class="fields">
+      <div class="field">
+        <span class="label" id="size-label">Swatch size (mm)</span>
+        <span class="inline" role="group" aria-labelledby="size-label">
+          <input class="short" name="width_mm" type="number" inputmode="numeric" value="{{.Q.Spec.WidthMM}}"
+            aria-label="Swatch width in millimetres">
+          <span aria-hidden="true">by</span>
+          <input class="short" name="height_mm" type="number" inputmode="numeric" value="{{.Q.Spec.HeightMM}}"
+            aria-label="Swatch height in millimetres">
+        </span>
+        <div data-msg-field="swatch_size">{{range .Msgs "swatch_size"}}<p class="msg msg-{{.Severity}}">{{.Message}}</p>
+          {{end}}</div>
+      </div>
+      <div class="field">
+        <span class="label">Number of swatches</span>
+        <output class="static" id="counter" for="swatches" aria-live="polite">{{.Check.Swatches}} of
+          {{.Check.SwatchLimit}} swatches, {{.Check.Colourways}} of {{.Check.ColourwayLimit}} colourways</output>
+        <div data-msg-field="swatches">{{range .Msgs "swatches"}}<p class="msg msg-{{.Severity}}">{{.Message}}</p>
+          {{end}}</div>
+      </div>
+      <div class="field">
+        <label for="books">Number of sample books</label>
+        <input id="books" class="short" name="books" type="number" inputmode="numeric" value="{{.Q.Spec.Books}}">
+        <div data-msg-field="books">{{range .Msgs "books"}}<p class="msg msg-{{.Severity}}">{{.Message}}</p>{{end}}
+        </div>
+      </div>
+    </div>
+    <div class="fields">
+      <div class="field">
+        <label for="binder">Binder type</label>
+        <select id="binder" name="binder">
+          {{range .Binders}}<option value="{{.ID}}" {{if eq .ID $.Body.Q.Spec.BinderID}}selected{{end}}>{{.Name}} (up to
+            {{.Max}} swatches)</option>{{end}}
+        </select>
+        <div data-msg-field="binder">{{range .Msgs "binder"}}<p class="msg msg-{{.Severity}}">{{.Message}}</p>{{end}}
+        </div>
+      </div>
+      <div class="field">
+        <label for="customer_tier">Customer tier</label>
+        <select id="customer_tier" name="customer_tier">
+          {{range .Set.Costing.Margin.CustomerTiers}}<option value="{{.ID}}" {{if eq .ID
+            $.Body.Q.Spec.CustomerTier}}selected{{end}}>{{.Name}}</option>{{end}}
+        </select>
+      </div>
+      <div class="field"><label for="notes">Additional notes</label><textarea id="notes" name="notes"
+          rows="3">{{.Q.Notes}}</textarea></div>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="swatches">Swatches</h2>
+  <div class="table-wrap">
+    <table class="table swatch-table">
+      <caption class="visually-hidden">One row for each swatch design in the sample book</caption>
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Preview</th>
+          <th scope="col">Fabric type</th>
+          <th scope="col">Colour</th>
+          <th scope="col">Edge treatment</th>
+          <th scope="col">Material difficulty</th>
+          <th scope="col"><span class="visually-hidden">Row actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Rows}}
+        <tr data-row="{{.N}}">
+          <th scope="row">{{.N}}</th>
+          <td><img class="preview" src="{{.PreviewURL}}" width="168" height="56" alt="Preview of swatch {{.N}}"
+              data-preview></td>
+          <td>
+            <select name="row_material" aria-label="Fabric type for swatch {{.N}}">
+              <option value="">Choose</option>
+              {{$m := .MaterialID}}{{range $.Body.Set.Costing.Materials}}<option value="{{.ID}}" {{if eq .ID
+                $m}}selected{{end}}>{{.Name}}</option>{{end}}
+            </select>
+          </td>
+          <td>
+            <input name="row_colour" list="colours" value="{{.ColourInput}}" autocomplete="off"
+              aria-label="Colour for swatch {{.N}}" placeholder="Id or name" data-colour>
+            <span class="muted small" data-colour-name>{{.ColourName}}</span>
+          </td>
+          <td>
+            <select name="row_edge" aria-label="Edge treatment for swatch {{.N}}">
+              <option value="">Choose</option>
+              {{$e := .EdgeID}}{{range $.Body.Set.Costing.EdgeTreatments}}<option value="{{.ID}}" {{if eq .ID
+                $e}}selected{{end}}>{{.Name}}</option>{{end}}
+            </select>
+          </td>
+          <td>
+            <div class="gauge" data-gauge>
+              <span class="small" data-gauge-label>{{if .DiffLabel}}{{.DiffLabel}}{{else}}Choose a fabric{{end}}</span>
+              <progress max="100" value="{{.DiffScore}}" aria-label="Material difficulty of swatch {{.N}}"></progress>
+            </div>
+          </td>
+          <td class="row-actions">
+            <button class="icon-btn" type="submit" name="action" value="remove:{{.N}}"
+              aria-label="Remove swatch {{.N}}">&#10005;</button>
+            <button class="icon-btn" type="submit" name="action" value="up:{{.N}}" aria-label="Move swatch {{.N}} up"
+              {{if .First}}disabled{{end}}>&#9650;</button>
+            <button class="icon-btn" type="submit" name="action" value="down:{{.N}}"
+              aria-label="Move swatch {{.N}} down" {{if .Last}}disabled{{end}}>&#9660;</button>
+          </td>
+        </tr>
+        <tr class="row-msgs" data-msg-row="{{.N}}">
+          <td colspan="7">{{range .Msgs}}<p class="msg msg-{{.Severity}}">{{.Message}}</p>{{end}}</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+  <datalist id="colours"></datalist>
+
+  <p><button class="btn btn-primary" type="submit" name="action" value="add_row">Add Material</button></p>
+
+  {{if .Calc}}
+  <section class="cost-summary" id="cost" aria-labelledby="cost-h">
+    <h2 class="section-title" id="cost-h">Cost</h2>
+    <dl class="totals-light">
+      <div>
+        <dt>Base cost</dt>
+        <dd>{{money .Calc.Result.BaseCost}}</dd>
+      </div>
+      <div>
+        <dt>Estimated delivery</dt>
+        <dd>{{date .Calc.Plan.Delivery}}</dd>
+      </div>
+      <div>
+        <dt>Rule set</dt>
+        <dd>{{.Calc.Result.RuleSetVersion}}</dd>
+      </div>
+    </dl>
+    <p class="muted small">Base cost excludes margin, shipping and VAT. Delivery was planned by the
+      {{.Calc.Plan.Source}}{{if .CalcMode}} for {{if eq .CalcMode "cheapest"}}lowest cost{{else}}earliest
+      delivery{{end}}{{end}}.</p>
+    {{if .Calc.Plan.Fallback}}<p class="msg msg-warning">The fallback check was used because {{.Calc.Plan.Fallback}}.
+    </p>{{end}}
+    {{if .Calc.Plan.Drivers}}<details class="explain">
+      <summary>What drives this date</summary>
+      <ul>{{range .Calc.Plan.Drivers}}<li>{{.}}</li>{{end}}</ul>
+    </details>{{end}}
+    {{if .Late}}<p class="msg msg-warning">The estimate is later than the date required. Move the date, or generate the
+      quote to compare options.</p>{{end}}
+  </section>
+  {{end}}
+
+  <hr class="rule">
+  <p class="actions">
+    <button class="btn btn-outline" type="submit" name="action" value="calculate">Calculate cost</button>
+    <button class="btn btn-primary" type="submit" name="action" value="generate">Generate quote</button>
+  </p>
+</form>
+{{end}}{{end}}

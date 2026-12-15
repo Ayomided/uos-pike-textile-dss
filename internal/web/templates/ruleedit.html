@@ -1,0 +1,39 @@
+{{define "content"}}{{with .Body}}
+<div class="title-row">
+  <h1 class="page-title">Rule set {{.Version}} <span class="badge badge-{{.Status}}">{{.Status}}</span></h1>
+</div>
+{{if .Error}}<p class="msg msg-error" role="alert">{{.Error}}</p>{{end}}
+{{if .Checked}}
+  {{if .Issues}}
+  <section class="msg-box" aria-labelledby="iss-h">
+    <h2 id="iss-h" class="section-title">Validation</h2>
+    <ul>{{range .Issues}}<li class="msg-{{.Severity}}"><strong>{{.Severity}}</strong> <code>{{.Code}}</code> {{.Path}}: {{.Message}}</li>{{end}}</ul>
+  </section>
+  {{else}}<p class="msg msg-ok">No problems found. This rule set can be published.</p>{{end}}
+{{end}}
+
+{{if .Editable}}
+<form method="post" action="/rules/{{.Version}}">
+  {{range .Files}}
+  <div class="field">
+    <label for="f-{{.Name}}">{{.Name}}</label>
+    <textarea id="f-{{.Name}}" name="{{.Name}}" class="code" rows="14" spellcheck="false">{{.Body}}</textarea>
+  </div>
+  {{end}}
+  <p class="actions">
+    <button class="btn btn-outline" type="submit" name="action" value="save">Save draft</button>
+    <button class="btn btn-outline" type="submit" name="action" value="validate">Save and validate</button>
+    <button class="btn btn-primary" type="submit" name="action" value="publish">Validate and publish</button>
+  </p>
+</form>
+{{else}}
+  <p class="muted">This version is {{.Status}} and cannot be edited.</p>
+  {{if eq .Status "published"}}
+  <form method="post" action="/rules/{{.Version}}"><button class="btn btn-outline" type="submit" name="action" value="rollback">Retire this version</button></form>
+  <p><a href="/rules/{{.Version}}?check=1">Run validation</a></p>
+  {{end}}
+  {{range .Files}}
+  <details><summary>{{.Name}}</summary><pre class="code-view">{{.Body}}</pre></details>
+  {{end}}
+{{end}}
+{{end}}{{end}}

@@ -1,0 +1,40 @@
+{{define "content"}}{{with .Body}}
+<h1 class="page-title">Rules administration</h1>
+{{if .Error}}<p class="msg msg-error" role="alert">{{.Error}}</p>{{end}}
+<p class="lede">Rule sets are versioned. A published version never changes, so every quote can be reproduced with the rules it was priced under.</p>
+<div class="table-wrap">
+<table class="table">
+  <caption class="visually-hidden">Rule set versions</caption>
+  <thead><tr><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Effective from</th><th scope="col">Created by</th><th scope="col">Published</th></tr></thead>
+  <tbody>
+  {{range .Sets}}
+  <tr>
+    <th scope="row"><a href="/rules/{{.Version}}">{{.Version}}</a>{{if eq .Version $.Body.Active}} <span class="badge badge-issued">in force</span>{{end}}</th>
+    <td><span class="badge badge-{{.Status}}">{{.Status}}</span></td>
+    <td>{{.EffectiveFrom}}</td><td>{{.CreatedBy}}</td><td>{{date .PublishedAt}}</td>
+  </tr>
+  {{end}}
+  </tbody>
+</table>
+</div>
+
+<h2 class="section-title">New draft</h2>
+<form method="post" action="/rules/clone" class="filter">
+  <label for="from">Copy from</label>
+  <select id="from" name="from">{{range .Sets}}<option value="{{.Version}}" {{if eq .Version $.Body.Active}}selected{{end}}>{{.Version}}</option>{{end}}</select>
+  <label for="version">New version</label>
+  <input id="version" name="version" required pattern="[a-z0-9][a-z0-9._-]*" placeholder="v2">
+  <label for="effective">Effective from</label>
+  <input id="effective" name="effective" type="date" required>
+  <button class="btn btn-primary" type="submit">Create draft</button>
+</form>
+
+<h2 class="section-title">Audit trail</h2>
+<div class="table-wrap">
+<table class="table">
+  <caption class="visually-hidden">Audit trail</caption>
+  <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">Action</th><th scope="col">Subject</th><th scope="col">Detail</th></tr></thead>
+  <tbody>{{range .Audit}}<tr><td>{{.At.Format "02/01/2006 15:04"}}</td><td>{{.Actor}}</td><td>{{.Action}}</td><td>{{.Subject}}</td><td>{{.Detail}}</td></tr>{{end}}</tbody>
+</table>
+</div>
+{{end}}{{end}}

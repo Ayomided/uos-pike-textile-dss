@@ -1,0 +1,29 @@
+{{define "content"}}{{with .Body}}
+<div class="title-row">
+  <h1 class="page-title">Quotes</h1>
+  {{if .CanNew}}<form method="post" action="/quotes"><button class="btn btn-primary" type="submit">New quote</button></form>{{end}}
+</div>
+{{if .Rows}}
+<div class="table-wrap">
+<table class="table">
+  <caption class="visually-hidden">Quotes</caption>
+  <thead><tr><th scope="col">Reference</th><th scope="col">Status</th><th scope="col">Client</th><th scope="col">Designer</th><th scope="col">Date required</th><th scope="col" class="num">Base cost</th><th scope="col" class="num">Total inc. VAT</th></tr></thead>
+  <tbody>
+  {{range .Rows}}
+    <tr>
+      <th scope="row"><a href="/quotes/{{.ID}}">{{.Ref}}{{if gt .Revision 1}} r{{.Revision}}{{end}}</a></th>
+      <td><span class="badge badge-{{.Status}}">{{.Status}}</span></td>
+      <td>{{.Client}}</td>
+      <td>{{.DesignerName}}</td>
+      <td>{{date .ExpectedDate}}</td>
+      <td class="num">{{if .BaseCost}}{{moneyi .BaseCost}}{{end}}</td>
+      <td class="num">{{if .Total}}{{moneyi .Total}}{{end}}</td>
+    </tr>
+  {{end}}
+  </tbody>
+</table>
+</div>
+{{else}}
+<p class="empty">No quotes match.</p>
+{{end}}
+{{end}}{{end}}
