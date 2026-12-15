@@ -21,6 +21,5 @@
 
 @ci: vet test check-rules
 
-@image:
-    docker build -t pike-qss .
-    docker build -t pike-optimiser optimiser
+@deploy:
+    docker compose up -d --build
