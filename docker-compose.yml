@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      PIKE_SESSION_SECRET: ${PIKE_SESSION_SECRET:?set PIKE_SESSION_SECRET in .env}
+      PIKE_SECURE_COOKIES: ${PIKE_SECURE_COOKIES:-0}
+    volumes:
+      - pike-data:/data
+
+volumes:
+  pike-data:
