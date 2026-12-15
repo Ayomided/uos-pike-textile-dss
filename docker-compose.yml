@@ -8,6 +8,13 @@ services:
       PIKE_SECURE_COOKIES: ${PIKE_SECURE_COOKIES:-0}
     volumes:
       - pike-data:/data
+    networks:
+      - proxy
+      - default
 
 volumes:
   pike-data:
+
+networks:
+  proxy:
+    external: true
