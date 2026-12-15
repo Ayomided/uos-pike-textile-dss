@@ -1,0 +1,7 @@
+.env
+.env.*
+.git
+bin
+*.db
+*.db-wal
+*.db-shm
